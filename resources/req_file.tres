@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="req_dict" format=3 uid="uid://dkv448xgfc6l5"]
+
+[ext_resource type="Script" uid="uid://jkj8xprmtcgi" path="res://scripts/reqdic.gd" id="1_mkklr"]
+
+[resource]
+resource_local_to_scene = true
+script = ExtResource("1_mkklr")
+metadata/_custom_type_script = "uid://jkj8xprmtcgi"

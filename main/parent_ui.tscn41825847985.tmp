@@ -1,0 +1,624 @@
+[gd_scene format=3 uid="uid://br0ngs82iy12i"]
+
+[ext_resource type="Script" uid="uid://enfuia4iy0jw" path="res://main/main.gd" id="1_guq4v"]
+[ext_resource type="FontFile" uid="uid://iwpff00rbcqk" path="res://arial.ttf" id="2_guq4v"]
+[ext_resource type="Texture2D" uid="uid://ij6w4slvv2wf" path="res://assets/Simple_Key.png" id="3_8nhav"]
+[ext_resource type="Texture2D" uid="uid://je7gvu6e51n7" path="res://assets/3r5eflv1me5nvh84352u4bh43j.png" id="3_ei3jt"]
+[ext_resource type="Script" uid="uid://b5dv0vpq1ka2x" path="res://main/logicCalc.gd" id="5_o375h"]
+
+[node name="parentUI" type="Control" unique_id=35735485 groups=["main_menu"]]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_guq4v")
+
+[node name="Panel" type="Panel" parent="." unique_id=1956595792]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="infoMenu" type="MarginContainer" parent="Panel" unique_id=929734457]
+layout_mode = 0
+offset_right = 563.0
+offset_bottom = 46.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/infoMenu" unique_id=1166545236]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="Label" type="Label" parent="Panel/infoMenu/VBoxContainer" unique_id=1134382003]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+text = "Gms before S&S – possibility to put grand mother silk before silk & soul wish. You might need to beat her a second time to enter act 3, she will however only appear once in the list."
+autowrap_mode = 2
+
+[node name="Label5" type="Label" parent="Panel/infoMenu/VBoxContainer" unique_id=1788865184]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+text = "Include all bosses - Creates a list that doesn't lock you out of missable bosses, for example by putting phantom before lace 1, which would lock Lace 1 out."
+autowrap_mode = 2
+
+[node name="Label2" type="Label" parent="Panel/infoMenu/VBoxContainer" unique_id=843673594]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+text = "Include hard skips – Skips programmed into this logic are dashless Wormways, Fourth Chorus skip & Sister Splinter skip, might add more in future.
+(Harpoonless faydown cloak is not included in logic yet as I am not super familliar with the route..)"
+autowrap_mode = 2
+
+[node name="Label3" type="Label" parent="Panel/infoMenu/VBoxContainer" unique_id=984160561]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+text = "No black thread versions – Forces bosses that turn black threaded in act 3 to appear in act 2."
+autowrap_mode = 2
+
+[node name="Control" type="Control" parent="Panel/infoMenu/VBoxContainer" unique_id=917064550]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="Label4" type="Label" parent="Panel/infoMenu/VBoxContainer" unique_id=872019357]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+text = "Code by: LostWisps & Laundry_Time
+
+
+
+The randomizer is far from perfect, if you experience bugs or have suggestions ping laundry_time in the HK speedrunning discord"
+autowrap_mode = 2
+
+[node name="mainMenu" type="MarginContainer" parent="Panel" unique_id=694300121]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 9.0
+offset_top = 4.0
+offset_right = -391.0
+offset_bottom = 6.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/mainMenu" unique_id=1805135351]
+layout_mode = 2
+
+[node name="controlButtons" type="HBoxContainer" parent="Panel/mainMenu/VBoxContainer" unique_id=1527355754]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="randoButton" type="Button" parent="Panel/mainMenu/VBoxContainer/controlButtons" unique_id=1950912426]
+layout_mode = 2
+text = "generate"
+
+[node name="chooseNext" type="Button" parent="Panel/mainMenu/VBoxContainer/controlButtons" unique_id=2049827377]
+visible = false
+layout_mode = 2
+text = "Choose Next"
+
+[node name="resetSeedButton" type="Button" parent="Panel/mainMenu/VBoxContainer/controlButtons" unique_id=846946314]
+layout_mode = 2
+text = "Reset seed"
+
+[node name="settingsButton" type="Button" parent="Panel/mainMenu/VBoxContainer/controlButtons" unique_id=67526551]
+visible = false
+layout_mode = 2
+text = "Settings"
+
+[node name="restartButton" type="Button" parent="Panel/mainMenu/VBoxContainer/controlButtons" unique_id=498598461]
+layout_mode = 2
+text = "Restart"
+
+[node name="currentDisplay" type="HBoxContainer" parent="Panel/mainMenu/VBoxContainer" unique_id=823758993]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="prevButton" type="Button" parent="Panel/mainMenu/VBoxContainer/currentDisplay" unique_id=354225130]
+layout_mode = 2
+text = "< Prev"
+
+[node name="displayedBoss" type="Label" parent="Panel/mainMenu/VBoxContainer/currentDisplay" unique_id=1322278928]
+custom_minimum_size = Vector2(275, 0)
+layout_mode = 2
+text = "[Dynamic]"
+horizontal_alignment = 1
+
+[node name="nextButton" type="Button" parent="Panel/mainMenu/VBoxContainer/currentDisplay" unique_id=1353835699]
+layout_mode = 2
+text = "Next >"
+
+[node name="informationDisplay" type="HBoxContainer" parent="Panel/mainMenu/VBoxContainer" unique_id=188660584]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Panel/mainMenu/VBoxContainer/informationDisplay" unique_id=918447098]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="fullOrderList" type="Label" parent="Panel/mainMenu/VBoxContainer/informationDisplay/ScrollContainer" unique_id=81697583]
+layout_mode = 2
+size_flags_horizontal = 6
+text = "[Dynamic]"
+horizontal_alignment = 1
+
+[node name="ScrollContainer2" type="ScrollContainer" parent="Panel/mainMenu/VBoxContainer/informationDisplay" unique_id=550778376]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="possibleNextList" type="Label" parent="Panel/mainMenu/VBoxContainer/informationDisplay/ScrollContainer2" unique_id=2042818165]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+text = "[Dynamic]"
+horizontal_alignment = 1
+
+[node name="ScrollContainer3" type="ScrollContainer" parent="Panel/mainMenu/VBoxContainer/informationDisplay" unique_id=1932946200]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="pickerList" type="ItemList" parent="Panel/mainMenu/VBoxContainer/informationDisplay/ScrollContainer3" unique_id=2053135607]
+layout_mode = 2
+size_flags_horizontal = 6
+auto_width = true
+auto_height = true
+item_count = 1
+item_0/text = "Nothing"
+
+[node name="betaWarningLabel" type="Label" parent="Panel/mainMenu/VBoxContainer" unique_id=1955137558]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+text = "This programs logic is not complete, check the post in #silk-resources for more information"
+horizontal_alignment = 1
+
+[node name="ColorRect3" type="ColorRect" parent="Panel" unique_id=2086278184]
+layout_mode = 0
+offset_left = 545.0
+offset_right = 584.0
+offset_bottom = 544.0
+color = Color(0.115673564, 0.08398353, 0.07764632, 1)
+
+[node name="ColorRect" type="ColorRect" parent="Panel/ColorRect3" unique_id=582875444]
+layout_mode = 0
+offset_right = 3.0
+offset_bottom = 544.0
+color = Color(0.028563682, 0.0053371857, 0.00052711536, 1)
+
+[node name="ColorRect2" type="ColorRect" parent="Panel/ColorRect3" unique_id=403294239]
+layout_mode = 0
+offset_left = 37.0
+offset_right = 40.0
+offset_bottom = 544.0
+color = Color(0.028563682, 0.0053371857, 0.00052711536, 1)
+
+[node name="iconPanel" type="MarginContainer" parent="Panel" unique_id=26974400]
+layout_mode = 0
+offset_left = 535.0
+offset_top = 3.0
+offset_right = 598.0
+offset_bottom = 276.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/iconPanel" unique_id=380338503]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+
+[node name="warnLace" type="Button" parent="Panel/iconPanel/VBoxContainer" unique_id=203743339]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_horizontal = 0
+tooltip_text = "In this seed you need to start Lace 1 fight and quit out 
+before going to Blasted Steps or Sinner's Road!"
+icon = ExtResource("3_ei3jt")
+expand_icon = true
+
+[node name="warnShakra" type="Button" parent="Panel/iconPanel/VBoxContainer" unique_id=1038348107]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+tooltip_text = "This seed requires the Flea Caravan to stay in The Marrow until Shakra is fought!"
+icon = ExtResource("3_ei3jt")
+expand_icon = true
+
+[node name="keyBoxDeep" type="VBoxContainer" parent="Panel/iconPanel/VBoxContainer" unique_id=157540049]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+
+[node name="warnKey" type="Button" parent="Panel/iconPanel/VBoxContainer/keyBoxDeep" unique_id=1562809109]
+custom_minimum_size = Vector2(31, 45.29)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+tooltip_text = "In this seed the first Simple key should be used in Deep Docks."
+theme_override_font_sizes/font_size = 6
+text = "Deep
+Docks"
+icon = ExtResource("3_8nhav")
+flat = true
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="keyBoxWorm" type="VBoxContainer" parent="Panel/iconPanel/VBoxContainer" unique_id=1432758849]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+
+[node name="warnKey" type="Button" parent="Panel/iconPanel/VBoxContainer/keyBoxWorm" unique_id=1971258195]
+custom_minimum_size = Vector2(31, 45.29)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+tooltip_text = "In this seed the first Simple key should be used in Wormways.}}]}]}"
+theme_override_font_sizes/font_size = 6
+text = "Worm
+ways"
+icon = ExtResource("3_8nhav")
+flat = true
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="settingsMenu" type="MarginContainer" parent="Panel" unique_id=569048705]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 591.0
+offset_right = -11.0
+offset_bottom = -3.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/settingsMenu" unique_id=1248557738]
+layout_mode = 2
+alignment = 1
+
+[node name="topBanner" type="HBoxContainer" parent="Panel/settingsMenu/VBoxContainer" unique_id=194124329]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="spacer" type="Control" parent="Panel/settingsMenu/VBoxContainer/topBanner" unique_id=2022484860]
+visible = false
+custom_minimum_size = Vector2(45, 0)
+layout_mode = 2
+
+[node name="settingsHeader" type="Label" parent="Panel/settingsMenu/VBoxContainer/topBanner" unique_id=734665643]
+layout_mode = 2
+size_flags_horizontal = 6
+text = "Settings"
+
+[node name="backButton" type="Button" parent="Panel/settingsMenu/VBoxContainer/topBanner" unique_id=265218129]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+text = "Back"
+
+[node name="randomizeSettings" type="HBoxContainer" parent="Panel/settingsMenu/VBoxContainer" unique_id=1391512991]
+layout_mode = 2
+size_flags_vertical = 2
+
+[node name="seedOptions" type="GridContainer" parent="Panel/settingsMenu/VBoxContainer/randomizeSettings" unique_id=705185932]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+size_flags_stretch_ratio = 3.43
+columns = 4
+
+[node name="Control" type="Control" parent="Panel/settingsMenu/VBoxContainer/randomizeSettings/seedOptions" unique_id=1018705621]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+
+[node name="seedStaticLbl" type="Label" parent="Panel/settingsMenu/VBoxContainer/randomizeSettings/seedOptions" unique_id=1015438536]
+layout_mode = 2
+text = "Seed Id:"
+horizontal_alignment = 2
+
+[node name="enterSeedLbl" type="LineEdit" parent="Panel/settingsMenu/VBoxContainer/randomizeSettings/seedOptions" unique_id=2075132854]
+custom_minimum_size = Vector2(135, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Enter Seed"
+alignment = 1
+max_length = 21
+
+[node name="Control2" type="Control" parent="Panel/settingsMenu/VBoxContainer/randomizeSettings/seedOptions" unique_id=662340895]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Control3" type="Control" parent="Panel/settingsMenu/VBoxContainer/randomizeSettings/seedOptions" unique_id=824598768]
+layout_mode = 2
+size_flags_horizontal = 10
+
+[node name="randomSeedBtn" type="Button" parent="Panel/settingsMenu/VBoxContainer/randomizeSettings/seedOptions" unique_id=1330874361]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Random Seed"
+
+[node name="seedDynamicLbl" type="Label" parent="Panel/settingsMenu/VBoxContainer/randomizeSettings/seedOptions" unique_id=2061496686]
+layout_mode = 2
+text = "[Dynamic]"
+horizontal_alignment = 1
+
+[node name="modeLabelsCont" type="HBoxContainer" parent="Panel/settingsMenu/VBoxContainer" unique_id=323702898]
+layout_mode = 2
+alignment = 1
+
+[node name="modeLabel" type="Label" parent="Panel/settingsMenu/VBoxContainer/modeLabelsCont" unique_id=1751246475]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Mode:"
+
+[node name="padding" type="Control" parent="Panel/settingsMenu/VBoxContainer/modeLabelsCont" unique_id=697060952]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.0
+
+[node name="actLabel" type="Label" parent="Panel/settingsMenu/VBoxContainer/modeLabelsCont" unique_id=17936965]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "end at:"
+
+[node name="modeSettings" type="HBoxContainer" parent="Panel/settingsMenu/VBoxContainer" unique_id=323810381]
+layout_mode = 2
+
+[node name="typeSettings" type="VBoxContainer" parent="Panel/settingsMenu/VBoxContainer/modeSettings" unique_id=894428295]
+layout_mode = 2
+alignment = 1
+
+[node name="allAtOnce" type="CheckBox" parent="Panel/settingsMenu/VBoxContainer/modeSettings/typeSettings" unique_id=1620243178]
+layout_mode = 2
+text = "All at Once"
+
+[node name="oneAtATime" type="CheckBox" parent="Panel/settingsMenu/VBoxContainer/modeSettings/typeSettings" unique_id=2110154198]
+layout_mode = 2
+text = "One at a Time"
+
+[node name="pickMode" type="CheckBox" parent="Panel/settingsMenu/VBoxContainer/modeSettings/typeSettings" unique_id=1739572432]
+layout_mode = 2
+text = "Pick"
+
+[node name="actLimiters" type="VBoxContainer" parent="Panel/settingsMenu/VBoxContainer/modeSettings" unique_id=580612168]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="actOneLimit" type="CheckBox" parent="Panel/settingsMenu/VBoxContainer/modeSettings/actLimiters" unique_id=1692553895]
+layout_mode = 2
+text = "Act 1"
+
+[node name="actTwoLimit" type="CheckBox" parent="Panel/settingsMenu/VBoxContainer/modeSettings/actLimiters" unique_id=738645678]
+layout_mode = 2
+text = "Act 2"
+
+[node name="actThreeLimit" type="CheckBox" parent="Panel/settingsMenu/VBoxContainer/modeSettings/actLimiters" unique_id=1537921115]
+layout_mode = 2
+text = "act 3"
+
+[node name="HSeparator" type="HSeparator" parent="Panel/settingsMenu/VBoxContainer" unique_id=349903383]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Panel/settingsMenu/VBoxContainer" unique_id=953054410]
+layout_mode = 2
+text = "Other settings"
+horizontal_alignment = 1
+
+[node name="otherSettings" type="HBoxContainer" parent="Panel/settingsMenu/VBoxContainer" unique_id=1446545035]
+layout_mode = 2
+size_flags_vertical = 0
+alignment = 1
+
+[node name="otherLeft" type="VBoxContainer" parent="Panel/settingsMenu/VBoxContainer/otherSettings" unique_id=1000426552]
+layout_mode = 2
+alignment = 1
+
+[node name="doubleGMS" type="CheckBox" parent="Panel/settingsMenu/VBoxContainer/otherSettings/otherLeft" unique_id=1993919262]
+layout_mode = 2
+tooltip_text = "If on, you might need to beat GMS a second time to enter act 3."
+theme_override_font_sizes/font_size = 10
+text = "GMS before S&S"
+
+[node name="hardSkipsButton" type="CheckBox" parent="Panel/settingsMenu/VBoxContainer/otherSettings/otherLeft" unique_id=1507927433]
+layout_mode = 2
+tooltip_text = "Include skips used in NMG speedruns."
+theme_override_font_sizes/font_size = 10
+text = "Include hard skips"
+alignment = 1
+icon_alignment = 1
+
+[node name="hideWarnings" type="CheckBox" parent="Panel/settingsMenu/VBoxContainer/otherSettings/otherLeft" unique_id=1433776251]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "Hide Warnings"
+
+[node name="checkDocksFirst" type="CheckBox" parent="Panel/settingsMenu/VBoxContainer/otherSettings" unique_id=970902657]
+visible = false
+layout_mode = 2
+text = "Alternate Drifters route"
+
+[node name="checkMoorwing" type="CheckBox" parent="Panel/settingsMenu/VBoxContainer/otherSettings" unique_id=1587924764]
+visible = false
+layout_mode = 2
+text = "Moorwing Original Location"
+
+[node name="otherRight" type="VBoxContainer" parent="Panel/settingsMenu/VBoxContainer/otherSettings" unique_id=1212878498]
+layout_mode = 2
+size_flags_vertical = 0
+alignment = 1
+
+[node name="allBossesButton" type="CheckBox" parent="Panel/settingsMenu/VBoxContainer/otherSettings/otherRight" unique_id=1504199701]
+layout_mode = 2
+tooltip_text = "Creates a list that doesn't lock yourself out of missable bosses."
+theme_override_font_sizes/font_size = 10
+text = "include all Bosses"
+
+[node name="blackThreadBosses" type="CheckBox" parent="Panel/settingsMenu/VBoxContainer/otherSettings/otherRight" unique_id=1814629000]
+layout_mode = 2
+tooltip_text = "Forces all bosses who become black threaded to appear before act 3.  "
+theme_override_font_sizes/font_size = 10
+text = "No black thread versions"
+
+[node name="Picker" type="LineEdit" parent="Panel/settingsMenu/VBoxContainer" unique_id=2089746677]
+visible = false
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_guq4v")
+keep_editing_on_text_submit = true
+
+[node name="copySeed" type="Button" parent="Panel/settingsMenu/VBoxContainer" unique_id=1785260216]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Copy seed"
+alignment = 0
+
+[node name="copySeed2" type="Button" parent="Panel/settingsMenu/VBoxContainer" unique_id=1528103227]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Copy Bosslist"
+alignment = 0
+
+[node name="debugTest" type="Button" parent="Panel/settingsMenu/VBoxContainer" unique_id=1598162943]
+layout_mode = 2
+text = "Test"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/settingsMenu/VBoxContainer" unique_id=1830157029]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Control" type="Control" parent="Panel/settingsMenu/VBoxContainer/HBoxContainer" unique_id=432203039]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/settingsMenu/VBoxContainer/HBoxContainer" unique_id=1136758112]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+
+[node name="Control" type="Control" parent="Panel/settingsMenu/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1620639395]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="infoButton" type="Button" parent="Panel/settingsMenu/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=725743562]
+layout_mode = 2
+size_flags_vertical = 10
+toggle_mode = true
+text = "INFO"
+alignment = 2
+
+[node name="chooseNextMenu" type="MarginContainer" parent="Panel" unique_id=579146225]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel/chooseNextMenu" unique_id=1167718959]
+custom_minimum_size = Vector2(475, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Label" type="Label" parent="Panel/chooseNextMenu/VBoxContainer" unique_id=681650273]
+layout_mode = 2
+text = "Choose the next boss:"
+horizontal_alignment = 1
+
+[node name="chooseScroll" type="ScrollContainer" parent="Panel/chooseNextMenu/VBoxContainer" unique_id=422417007]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="choiceOptions" type="VBoxContainer" parent="Panel/chooseNextMenu/VBoxContainer/chooseScroll" unique_id=1139688537]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="DebugPanel" type="Panel" parent="." unique_id=1970423665]
+visible = false
+layout_mode = 0
+offset_right = 961.0
+offset_bottom = 542.0
+
+[node name="MarginContainer" type="MarginContainer" parent="DebugPanel" unique_id=1292976158]
+layout_mode = 0
+offset_right = 954.0
+offset_bottom = 541.0
+
+[node name="ScrollContainer" type="HBoxContainer" parent="DebugPanel/MarginContainer" unique_id=1121656799]
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="DebugPanel/MarginContainer/ScrollContainer" unique_id=422068873]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="DebugPanel/MarginContainer/ScrollContainer/ScrollContainer" unique_id=1658567250]
+layout_mode = 2
+text = "[Dynamic]"
+
+[node name="ScrollContainer2" type="ScrollContainer" parent="DebugPanel/MarginContainer/ScrollContainer" unique_id=141193598]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="DebugPanel/MarginContainer/ScrollContainer/ScrollContainer2" unique_id=1572720509]
+layout_mode = 2
+text = "[Dynamic]"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DebugPanel/MarginContainer/ScrollContainer" unique_id=971025000]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+
+[node name="Button" type="Button" parent="DebugPanel/MarginContainer/ScrollContainer/VBoxContainer" unique_id=968928141]
+layout_mode = 2
+size_flags_vertical = 0
+text = "test"
+
+[node name="TextEdit" type="LineEdit" parent="DebugPanel/MarginContainer/ScrollContainer/VBoxContainer" unique_id=725558397]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_guq4v")
+
+[node name="Button2" type="Button" parent="DebugPanel/MarginContainer/ScrollContainer/VBoxContainer" unique_id=1838165562]
+layout_mode = 2
+text = "Reset"
+
+[node name="Requirements" type="Node" parent="." unique_id=1295138869]
+
+[node name="Actions" type="Node" parent="." unique_id=1775880966]
+
+[node name="LogicScript" type="Node" parent="." unique_id=1734194849]
+script = ExtResource("5_o375h")
+
+[connection signal="pressed" from="Panel/mainMenu/VBoxContainer/controlButtons/randoButton" to="." method="_on_rando_button_pressed"]
+[connection signal="pressed" from="Panel/mainMenu/VBoxContainer/controlButtons/resetSeedButton" to="." method="_on_reset_seed_button_pressed"]
+[connection signal="pressed" from="Panel/mainMenu/VBoxContainer/controlButtons/restartButton" to="." method="_on_restart_button_pressed"]
+[connection signal="item_activated" from="Panel/mainMenu/VBoxContainer/informationDisplay/ScrollContainer3/pickerList" to="." method="_on_picker_list_item_activated"]
+[connection signal="text_submitted" from="Panel/settingsMenu/VBoxContainer/randomizeSettings/seedOptions/enterSeedLbl" to="." method="_on_enter_seed_lbl_text_submitted"]
+[connection signal="pressed" from="Panel/settingsMenu/VBoxContainer/randomizeSettings/seedOptions/randomSeedBtn" to="." method="_on_random_seed_btn_pressed"]
+[connection signal="pressed" from="Panel/settingsMenu/VBoxContainer/modeSettings/typeSettings/allAtOnce" to="." method="_on_all_at_once_pressed"]
+[connection signal="pressed" from="Panel/settingsMenu/VBoxContainer/modeSettings/typeSettings/oneAtATime" to="." method="_on_one_at_a_time_pressed"]
+[connection signal="pressed" from="Panel/settingsMenu/VBoxContainer/modeSettings/typeSettings/pickMode" to="." method="_on_pick_mode_pressed"]
+[connection signal="pressed" from="Panel/settingsMenu/VBoxContainer/modeSettings/actLimiters/actOneLimit" to="." method="_on_act_one_limit_pressed"]
+[connection signal="pressed" from="Panel/settingsMenu/VBoxContainer/modeSettings/actLimiters/actTwoLimit" to="." method="_on_act_two_limit_pressed"]
+[connection signal="pressed" from="Panel/settingsMenu/VBoxContainer/modeSettings/actLimiters/actThreeLimit" to="." method="_on_act_three_limit_pressed"]
+[connection signal="pressed" from="Panel/settingsMenu/VBoxContainer/otherSettings/otherLeft/doubleGMS" to="." method="_on_double_gms_pressed"]
+[connection signal="pressed" from="Panel/settingsMenu/VBoxContainer/otherSettings/otherLeft/hardSkipsButton" to="." method="_on_hard_skips_button_pressed"]
+[connection signal="pressed" from="Panel/settingsMenu/VBoxContainer/otherSettings/otherLeft/hideWarnings" to="." method="_on_check_box_pressed"]
+[connection signal="pressed" from="Panel/settingsMenu/VBoxContainer/otherSettings/otherRight/allBossesButton" to="." method="_on_all_bosses_button_pressed"]
+[connection signal="pressed" from="Panel/settingsMenu/VBoxContainer/otherSettings/otherRight/blackThreadBosses" to="." method="_on_black_thread_bosses_pressed"]
+[connection signal="pressed" from="Panel/settingsMenu/VBoxContainer/copySeed" to="." method="_on_copy_seed_pressed"]
+[connection signal="pressed" from="Panel/settingsMenu/VBoxContainer/copySeed2" to="." method="_on_copy_seed_2_pressed"]
+[connection signal="pressed" from="Panel/settingsMenu/VBoxContainer/debugTest" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Panel/settingsMenu/VBoxContainer/HBoxContainer/VBoxContainer/infoButton" to="." method="_on_info_button_pressed"]
+[connection signal="pressed" from="DebugPanel/MarginContainer/ScrollContainer/VBoxContainer/Button" to="." method="_on_button_pressed"]
+[connection signal="text_submitted" from="DebugPanel/MarginContainer/ScrollContainer/VBoxContainer/TextEdit" to="." method="_on_picker_text_submitted"]
+[connection signal="pressed" from="DebugPanel/MarginContainer/ScrollContainer/VBoxContainer/Button2" to="." method="_on_restart_button_pressed"]

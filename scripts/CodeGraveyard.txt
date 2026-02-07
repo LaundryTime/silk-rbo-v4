@@ -1,0 +1,641 @@
+
+# Sets all bosses in random boss list to action taken
+#func getBossesDefeatedNEW():
+	#for boss in randomBossList:
+		#for item in LogicFunc.options:
+			#if LogicFunc.options[item]["Action Name"] == boss:
+				#LogicFunc.options[item]["Action Taken"] = true
+#
+
+#func getPossibleNext():
+	## Makes absolute sure getBossesDefeated has been ran
+	#getBossesDefeated()
+	## Makes sure the other reqs are updated
+	#checkOtherReqs()
+	#checkOtherReqs()
+	## The logic for all bosses in order
+	#
+	#
+	#if bellBeast == false && not possibleBossList.has("Bell Beast"):
+		#possibleBossList.append("Bell Beast")
+	#
+	#
+	#
+	#if laceOne == false && not possibleBossList.has("Lace 1"):
+		#if settingHardSkips && (clingGrip):
+			#possibleBossList.append("Lace 1")
+		#elif (swiftStep):
+			#possibleBossList.append("Lace 1")
+	#
+##	if (greatConchflies || phantom) || (wormwaysKeyUsed && fourthChorus) || (settingHardSkips && wormwaysKeyUsed && (savageBeastflyOne || moorwing) || mossMotherTwo) && laceOne == false && possibleBossList.has("Lace 1"):
+	#if (wormwaysKeyUsed && fourthChorus) || mossMotherTwo || (settingHardSkips && wormwaysKeyUsed && (savageBeastflyOne || moorwing) || (savageBeastflyTwo || cogworkDancers || forebrothers || unravelled || lugoli || fatherFlame || voltvyrm || ragingConchfly || groal || broodmother || firstSinner)) && laceOne == false && possibleBossList.has("Lace 1"):
+		#possibleBossList.erase("Lace 1")
+	#
+	#
+	#
+	#if fourthChorus == false && not possibleBossList.has("Fourth Chorus"):
+		#if settingAllBosses && settingHardSkips && (bellBeast && (laceOne || wormwaysKeyUsed == false)):
+			#possibleBossList.append("Fourth Chorus")
+		#elif settingAllBosses && settingHardSkips == false && (driftersCloak && (laceOne || wormwaysKeyUsed == false)):
+			#possibleBossList.append("Fourth Chorus")
+		#elif settingAllBosses==false && (driftersCloak):
+			#possibleBossList.append("Fourth Chorus")
+	#
+	#if (actThree || (wormwaysKeyUsed && laceOne==false && clingGrip==false) || (wormwaysKeyUsed && laceOne==false && settingAllBosses)) && fourthChorus == false && possibleBossList.has("Fourth Chorus"):
+		#possibleBossList.erase("Fourth Chorus")
+	#
+	#
+	#
+	#if savageBeastflyOne == false && not possibleBossList.has("Savage Beastfly 1"):
+		#if settingAllBosses && settingHardSkips && (laceOne && driftersCloak):
+			#possibleBossList.append("Savage Beastfly 1")
+		#elif settingHardSkips && settingAllBosses == false && (driftersCloak):
+			#possibleBossList.append("Savage Beastfly 1")
+		#elif (fourthChorus):
+			#possibleBossList.append("Savage Beastfly 1")
+	#
+	#
+	#
+	#if moorwing == false && not possibleBossList.has("Moorwing"):
+		#if settingHardSkips && settingAllBosses && ((laceOne && driftersCloak && bellBeast) || actTwo || actThree):
+			#possibleBossList.append("Moorwing")
+		#elif settingHardSkips && settingAllBosses==false && ((bellBeast && driftersCloak) || actTwo || actThree):
+			#possibleBossList.append("Moorwing")
+		#elif settingHardSkips == false && settingAllBosses && (actTwo || (fourthChorus && bellBeast)):
+			#possibleBossList.append("Moorwing")
+		#elif settingHardSkips == false && settingAllBosses == false && (actTwo || (fourthChorus && bellBeast)):
+			#possibleBossList.append("Moorwing")
+	#
+	#if moorwing == false && possibleBossList.has("Moorwing"):
+		#if (actTwo==false && actThree==false && settingHardSkips==false && sisterSplinter && deepDocksKeyUsed):
+			#if settingHardSkips==false && sisterSplinter && deepDocksKeyUsed:
+				#possibleBossList.erase("Moorwing")
+			#elif settingAllBosses && settingHardSkips && wormwaysKeyUsed && laceOne == false:
+				#possibleBossList.erase("Moorwing")
+		#elif (actTwo==false && actThree==false && wormwaysKeyUsed):
+			#if randomBossList.find("Skull Tyrant") < randomBossList.find("Bell Beast"):
+				#if randomBossList.find("Skull Tyrant") != -1:
+					#possibleBossList.erase("Moorwing")
+			#if randomBossList.find("Lace 1") < randomBossList.find("Bell Beast"):
+				#if randomBossList.find("Lace 1") != -1:
+					#possibleBossList.erase("Moorwing")
+			#if randomBossList.find("Phantom") < randomBossList.find("Bell Beast"):
+				#if randomBossList.find("Phantom") != -1:
+					#possibleBossList.erase("Moorwing")
+	#
+	#if sisterSplinter == false && not possibleBossList.has("Sister Splinter"):
+		#if (settingHardSkips):
+			#possibleBossList.append("Sister Splinter")
+		#elif (swiftStep):
+			#possibleBossList.append("Sister Splinter")
+	#
+	#
+	#
+	#if (clingGrip) && skullTyrant == false && not possibleBossList.has("Skull Tyrant"):
+		#possibleBossList.append("Skull Tyrant")
+	#
+	#
+	#
+	#if (clingGrip && (driftersCloak || swiftStep)) && widow == false && not possibleBossList.has("Widow"):
+		#possibleBossList.append("Widow")
+	#
+	#
+	#
+	#if mossMotherTwo == false && not possibleBossList.has("Moss Mother 2"):
+		#if settingAllBosses && (needolin && laceOne):
+##		if settingAllBosses && (needolin):
+			#possibleBossList.append("Moss Mother 2")
+		#elif settingAllBosses == false && (needolin):
+			#possibleBossList.append("Moss Mother 2")
+	#
+	#
+	#
+	#if greatConchflies == false && not possibleBossList.has("Great Conchflies"):
+##		if settingAllBosses && (clingGrip && laceOne):
+		#if settingAllBosses && (clingGrip):
+			#possibleBossList.append("Great Conchflies")
+		#elif settingAllBosses == false && (clingGrip):
+			#possibleBossList.append("Great Conchflies")
+	#
+	#
+	#
+	#if lastJudge == false && not possibleBossList.has("Last Judge"):
+		#if settingAllBosses && (fiveBells && needolin && laceOne):
+			#possibleBossList.append("Last Judge")
+		#elif settingAllBosses == false && (fiveBells && needolin):
+			#possibleBossList.append("Last Judge")
+	#
+	#
+	#
+	#if phantom == false && not possibleBossList.has("Phantom"):
+		#if settingAllBosses && (needolin):
+	##	if settingAllBosses && (needolin && laceOne):
+			#possibleBossList.append("Phantom")
+		#elif settingAllBosses == false && (needolin):
+			#possibleBossList.append("Phantom")
+	#
+	#
+	#
+	#if (savageBeastflyOne && ((fourthChorus && actTwo) || actThree)) && savageBeastflyTwo == false && not possibleBossList.has("Savage Beastfly 2") && endAtActOne == false:
+		#possibleBossList.append("Savage Beastfly 2")
+	#
+	#
+	#
+	#if (actTwo) && cogworkDancers == false && not possibleBossList.has("Cogwork Dancers") && endAtActOne == false:
+		#possibleBossList.append("Cogwork Dancers")
+	#
+	#
+	#
+	#if (cogworkDancers) && trobbio == false && not possibleBossList.has("Trobbio") && endAtActOne == false:
+		#possibleBossList.append("Trobbio")
+	#
+	#
+	#
+	#if (cogworkDancers && clawline) && garmondAndZaza == false && not possibleBossList.has("Garmond & Zaza") && endAtActOne == false:
+		#possibleBossList.append("Garmond & Zaza")
+	#
+	#if (actThree) && garmondAndZaza == false && possibleBossList.has("Garmond & Zaza"):
+		#possibleBossList.erase("Garmond & Zaza")
+	#
+	#
+	#
+	#if (clawline) && forebrothers == false && not possibleBossList.has("Forebrothers Signis & Gron") && endAtActOne == false:
+		#possibleBossList.append("Forebrothers Signis & Gron")
+	#
+	#
+	#
+	#if (clawline) && unravelled == false && not possibleBossList.has("The Unravelled") && endAtActOne == false:
+		#possibleBossList.append("The Unravelled")
+	#
+	#
+	#
+	#if (faydownCloak) && lugoli == false && not possibleBossList.has("Disgraced Chef Lugoli") && endAtActOne == false:
+		#possibleBossList.append("Disgraced Chef Lugoli")
+	#
+	#
+	#
+	#if (faydownCloak) && fatherFlame == false && not possibleBossList.has("Father of the Flame") && endAtActOne == false:
+		#possibleBossList.append("Father of the Flame")
+	#
+	#
+	#
+	#if (faydownCloak && greatConchflies) && voltvyrm == false && not possibleBossList.has("Voltvyrm") && endAtActOne == false:
+		#possibleBossList.append("Voltvyrm")
+	#
+	#
+	#
+	#if (greatConchflies && clawline) && ragingConchfly == false && not possibleBossList.has("Raging Conchfly") && endAtActOne == false:
+		#possibleBossList.append("Raging Conchfly")
+	#
+	#
+	#
+	#if (faydownCloak && cogworkDancers) && secondSentinel == false && not possibleBossList.has("Second Sentinel") && endAtActOne == false:
+		#possibleBossList.append("Second Sentinel")
+	#
+	#
+	#
+	#if (faydownCloak) && groal == false && not possibleBossList.has("Groal the Great") && endAtActOne == false:
+		#possibleBossList.append("Groal the Great")
+	#
+	#
+	#
+	#if (greatConchflies && faydownCloak && (cogworkDancers || groal)) && shakra == false && not possibleBossList.has("Shakra") && endAtActOne == false:
+		#possibleBossList.append("Shakra")
+	#
+	#if (actThree) && shakra == false && possibleBossList.has("Shakra"):
+		#possibleBossList.erase("Shakra")
+	#
+	#
+	#
+	#if (actTwo) && broodmother == false && not possibleBossList.has("Broodmother") && endAtActOne == false:
+		#possibleBossList.append("Broodmother")
+	#
+	#
+	#
+	#if (faydownCloak) && firstSinner == false && not possibleBossList.has("First Sinner") && endAtActOne == false:
+		#possibleBossList.append("First Sinner")
+	#
+	#
+	#
+	#if laceTwo == false && not possibleBossList.has("Lace 2") && endAtActOne == false:
+		#if settingAllBosses && (trobbio && clawline):
+			#possibleBossList.append("Lace 2")
+		#elif settingAllBosses == false && (trobbio && clawline):
+			#possibleBossList.append("Lace 2")
+	#
+	#
+	#
+	#if grandMotherSilk == false && not possibleBossList.has("Grand Mother Silk") && endAtActOne == false:
+		#if silkAndSoul:
+			#if settingAllBosses && (fourthChorus && shakra && laceTwo && garmondAndZaza):
+				#possibleBossList.append("Grand Mother Silk")
+			#elif settingAllBosses == false && laceTwo:
+				#possibleBossList.append("Grand Mother Silk")
+		#elif settingDoubleGMS && (laceTwo):
+			#possibleBossList.append("Grand Mother Silk")
+	#
+	#
+	#
+	#if (actThree) && bellEater == false && not possibleBossList.has("Bell Eater") && endAtActTwo == false && endAtActOne == false:
+		#possibleBossList.append("Bell Eater")
+	#
+	#
+	#
+	#if (actThree) && lostGarmond == false && not possibleBossList.has("Lost Garmond") && endAtActTwo == false && endAtActOne == false:
+		#possibleBossList.append("Lost Garmond")
+	#
+	#
+	#
+	#if (actThree) && plasmifiedZango == false && not possibleBossList.has("Plasmified Zango") && endAtActTwo == false && endAtActOne == false:
+		#possibleBossList.append("Plasmified Zango")
+	#
+	#
+	#
+	#if (actThree) && pinstress == false && not possibleBossList.has("Pinstress") && endAtActTwo == false && endAtActOne == false:
+		#possibleBossList.append("Pinstress")
+	#
+	#
+	#
+	#if (silkSoar) && tormentedTrobbio == false && not possibleBossList.has("Tormented Trobbio") && endAtActTwo == false && endAtActOne == false:
+		#possibleBossList.append("Tormented Trobbio")
+	#
+	#
+	#
+	#if (silkSoar) && watcherEdge == false && not possibleBossList.has("Watcher at the Edge") && endAtActTwo == false && endAtActOne == false:
+		#possibleBossList.append("Watcher at the Edge")
+	#
+	#
+	#
+	#if (actThree) && crawfather == false && not possibleBossList.has("Crawfather") && endAtActTwo == false && endAtActOne == false:
+		#possibleBossList.append("Crawfather")
+	#
+	#
+	#
+	#if (elegyDeep) && khann == false && not possibleBossList.has("Crust King Khann") && endAtActTwo == false && endAtActOne == false:
+		#possibleBossList.append("Crust King Khann")
+	#
+	#
+	#
+	#if (elegyDeep) && karmelita == false && not possibleBossList.has("Skarrsinger Karmelita") && endAtActTwo == false && endAtActOne == false:
+		#possibleBossList.append("Skarrsinger Karmelita")
+	#
+	#
+	#
+	#if (silkSoar) && gurr == false && not possibleBossList.has("Gurr the Outcast") && endAtActTwo == false && endAtActOne == false:
+		#possibleBossList.append("Gurr the Outcast")
+	#
+	#
+	#
+	#if (silkSoar) && seth == false && not possibleBossList.has("Shrine Guardian Seth") && endAtActTwo == false && endAtActOne == false:
+		#possibleBossList.append("Shrine Guardian Seth")
+	#
+	#
+	#
+	#if (elegyDeep && seth) && nyleth == false && not possibleBossList.has("Nyleth") && endAtActTwo == false && endAtActOne == false:
+		#possibleBossList.append("Nyleth")
+	#
+	#
+	#
+	#if (elegyDeep) && palestag == false && not possibleBossList.has("Palestag") && endAtActTwo == false && endAtActOne == false:
+		#possibleBossList.append("Palestag")
+	#
+	#if (cloverDancers) && palestag == false && possibleBossList.has("Palestag"):
+		#possibleBossList.erase("Palestag")
+	#
+	#
+	#
+	#if cloverDancers == false && not possibleBossList.has("Clover Dancers") && endAtActTwo == false && endAtActOne == false:
+		#if settingAllBosses && (palestag && elegyDeep):
+			#possibleBossList.append("Clover Dancers")
+		#elif settingAllBosses == false && (elegyDeep):
+			#possibleBossList.append("Clover Dancers")
+	#
+	#
+	#
+	#if (everbloom) && lostLace == false && not possibleBossList.has("Lost Lace") && endAtActTwo == false && endAtActOne == false:
+		#possibleBossList.append("Lost Lace")
+#
+## Sets other reqs to true based on conditions
+#func checkOtherReqs():
+	#if khann:
+		#khannCounter = 1
+	#else:
+		#khannCounter = 0
+	#if karmelita:
+		#karmelitaCounter = 1
+	#else:
+		#karmelitaCounter = 0
+	#if nyleth:
+		#nylethCounter = 1
+	#else:
+		#nylethCounter = 0
+	#if cloverDancers:
+		#cloverCounter = 1
+	#else:
+		#cloverCounter = 0
+	#everbloomCounter = khannCounter + karmelitaCounter + nylethCounter + cloverCounter
+	#if bellBeast || (clingGrip && settingHardSkips):
+		#swiftStep = true
+	#else:
+		#swiftStep = false
+	#if swiftStep:
+		#driftersCloak = true
+	#else:
+		#driftersCloak = false
+	#if settingHardSkips || (swiftStep && sisterSplinter):
+		#clingGrip = true
+	#else:
+		#clingGrip = false
+	#if widow:
+		#needolin = true
+	#else:
+		#needolin = false
+	#if actTwo && driftersCloak:
+		#clawline = true
+	#else:
+		#clawline = false
+	#if clawline:
+		#faydownCloak = true
+	#else:
+		#faydownCloak = false
+	#if actThree && forebrothers:
+		#silkSoar = true
+	#else:
+		#silkSoar = false
+	#if silkSoar:
+		#elegyDeep = true
+	#else:
+		#elegyDeep = false
+	#if everbloomCounter >= 3:
+		#everbloom = true
+	#else:
+		#everbloom = false
+	#if (settingNoBlackThreads == false || savageBeastflyOne && moorwing && skullTyrant && mossMotherTwo && savageBeastflyTwo && lugoli):
+		#settingNoBlackThreadsBool = true
+	#else:
+		#settingNoBlackThreadsBool = false
+	#if (groal && laceTwo) && (greatConchflies && faydownCloak) && settingNoBlackThreadsBool && bellBeast && lastJudge:
+		#silkAndSoul = true
+	#else:
+		#silkAndSoul = false
+	#if lastJudge || (phantom && settingAllBosses == false) || (settingAllBosses && phantom && laceOne):
+		#actTwo = true
+	#else:
+		#actTwo = false
+	#if silkAndSoul && grandMotherSilk && (settingAllBosses && settingDoubleGMS==false || (garmondAndZaza && fourthChorus && shakra)):
+		#actThree = true
+	#else:
+		#actThree = false
+	#if bellBeast:
+		#bellMarrow = 1
+	#else:
+		#bellMarrow = 0
+	#if ((settingAllBosses) && (laceOne)) || (settingAllBosses==false && (laceOne || clingGrip)) :
+		#bellDeepDocks = 1
+	#else:
+		#bellDeepDocks = 0
+	#if clingGrip || (settingHardSkips && (driftersCloak || swiftStep)) || fourthChorus:
+		#bellGreymoor = 1
+	#else:
+		#bellGreymoor = 0
+	#if clingGrip:
+		#bellShellwood = 1
+	#else: 
+		#bellShellwood = 0
+	#if widow:
+		#bellBellhart = 1
+	#else:
+		#bellBellhart = 0
+	#bellCounter = bellBellhart + bellDeepDocks + bellGreymoor + bellMarrow + bellShellwood
+	#if bellCounter == 5:
+		#fiveBells = true
+	#else:
+		#fiveBells = false
+		#
+	#if fourthChorus && laceOne==false && wormwaysKeyUsed==false:
+		#deepDocksKeyUsed = true
+		#
+	#if bellBeast && (sisterSplinter && fourthChorus == false && laceOne == false && moorwing == false) && deepDocksKeyUsed==false:
+		#wormwaysKeyUsed = true
+	#
+	#if randomBossList.size() == 2 && bellBeast == false:
+		#wormwaysKeyUsed = true
+	#
+	#if randomBossList.size() == 1:
+		#deepDocksKeyUsed = false
+		#wormwaysKeyUsed = false
+#
+#func getBossesDefeated():
+	## Checks if the boss has already been added to randomBossList
+	#if randomBossList.has("Moss Mother 1"):
+		#mossMotherOne = true
+	#else:
+		#mossMotherOne = false
+	#if randomBossList.has("Bell Beast"):
+		#bellBeast = true
+	#else:
+		#bellBeast = false
+	#if randomBossList.has("Lace 1"):
+		#laceOne = true
+	#else:
+		#laceOne = false
+	#if randomBossList.has("Fourth Chorus"):
+		#fourthChorus = true
+	#else:
+		#fourthChorus = false
+	#if randomBossList.has("Savage Beastfly 1"):
+		#savageBeastflyOne = true
+	#else:
+		#savageBeastflyOne = false
+	#if randomBossList.has("Moorwing"):
+		#moorwing = true
+	#else:
+		#moorwing = false
+	#if randomBossList.has("Sister Splinter"):
+		#sisterSplinter = true
+	#else:
+		#sisterSplinter = false
+	#if randomBossList.has("Skull Tyrant"):
+		#skullTyrant = true
+	#else:
+		#skullTyrant = false
+	#if randomBossList.has("Widow"):
+		#widow = true
+	#else:
+		#widow = false
+	#if randomBossList.has("Moss Mother 2"):
+		#mossMotherTwo = true
+	#else:
+		#mossMotherTwo = false
+	#if randomBossList.has("Great Conchflies"):
+		#greatConchflies = true
+	#else:
+		#greatConchflies = false
+	#if randomBossList.has("Last Judge"):
+		#lastJudge = true
+	#else:
+		#lastJudge = false
+	#if randomBossList.has("Phantom"):
+		#phantom = true
+	#else:
+		#phantom = false
+	#if randomBossList.has("Savage Beastfly 2"):
+		#savageBeastflyTwo = true
+	#else:
+		#savageBeastflyTwo = false
+	#if randomBossList.has("Cogwork Dancers"):
+		#cogworkDancers = true
+	#else:
+		#cogworkDancers = false
+	#if randomBossList.has("Trobbio"):
+		#trobbio = true
+	#else:
+		#trobbio = false
+	#if randomBossList.has("Garmond & Zaza"):
+		#garmondAndZaza = true
+	#else:
+		#garmondAndZaza = false
+	#if randomBossList.has("Forebrothers Signis & Gron"):
+		#forebrothers = true
+	#else:
+		#forebrothers = false
+	#if randomBossList.has("The Unravelled"):
+		#unravelled = true
+	#else:
+		#unravelled = false
+	#if randomBossList.has("Disgraced Chef Lugoli"):
+		#lugoli = true
+	#else:
+		#lugoli = false
+	#if randomBossList.has("Father of the Flame"):
+		#fatherFlame = true
+	#else:
+		#fatherFlame = false
+	#if randomBossList.has("Voltvyrm"):
+		#voltvyrm = true
+	#else:
+		#voltvyrm = false
+	#if randomBossList.has("Raging Conchfly"):
+		#ragingConchfly = true
+	#else:
+		#ragingConchfly = false
+	#if randomBossList.has("Second Sentinel"):
+		#secondSentinel = true
+	#else:
+		#secondSentinel = false
+	#if randomBossList.has("Groal the Great"):
+		#groal = true
+	#else:
+		#groal = false
+	#if randomBossList.has("Shakra"):
+		#shakra = true
+	#else:
+		#shakra = false
+	#if randomBossList.has("Broodmother"):
+		#broodmother = true
+	#else:
+		#broodmother = false
+	#if randomBossList.has("First Sinner"):
+		#firstSinner = true
+	#else:
+		#firstSinner = false
+	#if randomBossList.has("Lace 2"):
+		#laceTwo = true
+	#else:
+		#laceTwo = false
+	#if randomBossList.has("Grand Mother Silk"):
+		#grandMotherSilk = true
+	#else:
+		#grandMotherSilk = false
+	#if randomBossList.has("Bell Eater"):
+		#bellEater = true
+	#else:
+		#bellEater = false
+	#if randomBossList.has("Lost Garmond"):
+		#lostGarmond = true
+	#else:
+		#lostGarmond = false
+	#if randomBossList.has("Plasmified Zango"):
+		#plasmifiedZango = true
+	#else:
+		#plasmifiedZango = false
+	#if randomBossList.has("Pinstress"):
+		#pinstress = true
+	#else:
+		#pinstress = false
+	#if randomBossList.has("Tormented Trobbio"):
+		#tormentedTrobbio = true
+	#else:
+		#tormentedTrobbio = false
+	#if randomBossList.has("Watcher at the Edge"):
+		#watcherEdge = true
+	#else:
+		#watcherEdge = false
+	#if randomBossList.has("Crawfather"):
+		#crawfather = true
+	#else:
+		#crawfather = false
+	#if randomBossList.has("Crust King Khann"):
+		#khann = true
+	#else:
+		#khann = false
+	#if randomBossList.has("Skarrsinger Karmelita"):
+		#karmelita = true
+	#else:
+		#karmelita = false
+	#if randomBossList.has("Gurr the Outcast"):
+		#gurr = true
+	#else:
+		#gurr = false
+	#if randomBossList.has("Shrine Guardian Seth"):
+		#seth = true
+	#else:
+		#seth = false
+	#if randomBossList.has("Nyleth"):
+		#nyleth = true
+	#else:
+		#nyleth = false
+	#if randomBossList.has("Palestag"):
+		#palestag = true
+	#else:
+		#palestag = false
+	#if randomBossList.has("Clover Dancers"):
+		#cloverDancers = true
+	#else:
+		#cloverDancers = false
+	#if randomBossList.has("Lost Lace"):
+		#lostLace = true
+	#else:
+		#lostLace = false
+		#
+		#
+		#
+# Gets all bosses currently possible with the bosses already in the randomBossList
+#func getPossibleNextNEW():
+	#getBossesDefeatedNEW()
+	#updateDictionaries()
+	#updateDictionaries()
+	#for item in LogicFunc.options:
+		#if LogicFunc.options[item]["Action Ready"] == true && LogicFunc.options[item]["Action Taken"] == false && not possibleBossList.has(LogicFunc.options[item]["Action Name"]) && not randomBossList.has(LogicFunc.options[item]["Action Name"] ):
+			#possibleBossList.append(LogicFunc.options[item]["Action Name"])
+	#
+#func chooseRandomNextNEW():
+	#getPossibleNextNEW()
+	#if not possibleBossList.is_empty():
+		#currentSelection = possibleBossList[rng.randi_range(0, possibleBossList.size() - 1)]
+	#if currentSelection != "":
+		#randomBossList.append(currentSelection)
+		#possibleBossList.erase(currentSelection)
+	#currentSelection = ""
+#
+#
+#func randomizeFullListNEW():
+	#generateBossList = true
+	#while(generateBossList):
+		#chooseRandomNextNEW()
+		#getPossibleNextNEW()
+		#if possibleBossList.is_empty():
+			#generateBossList = false
+			
+			
+			

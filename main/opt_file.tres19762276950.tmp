@@ -1,0 +1,7 @@
+[gd_resource type="Resource" format=3 uid="uid://214ipmkpmod5"]
+
+[ext_resource type="Script" uid="uid://dnfbc3gsb73t" path="res://main/optionsdic.gd" id="1_r57ry"]
+
+[resource]
+script = ExtResource("1_r57ry")
+metadata/_custom_type_script = "uid://dnfbc3gsb73t"

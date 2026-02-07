@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="opt_dict" format=3 uid="uid://214ipmkpmod5"]
+
+[ext_resource type="Script" uid="uid://dnfbc3gsb73t" path="res://scripts/optionsdic.gd" id="1_r57ry"]
+
+[resource]
+resource_local_to_scene = true
+script = ExtResource("1_r57ry")
+metadata/_custom_type_script = "uid://dnfbc3gsb73t"
