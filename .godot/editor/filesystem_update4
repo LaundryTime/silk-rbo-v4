@@ -1,0 +1,4 @@
+res://main/parent_ui.tscn
+res://main/default.tres
+res://scripts/optionsdic.gd
+res://scripts/global.gd
