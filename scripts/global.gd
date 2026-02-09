@@ -125,6 +125,7 @@ func updateSettingRequirements():
 		for action in Logic.actions:
 			if Logic.actions[action]["Action Name"].begins_with("Start Act 3"):
 				Logic.actions[action]["Conditions"].append("LOCKED")
+		Logic.actions["Grand Mother Silk"]["Conditions"].erase("Silk and Soul Wish")
 	if settingAllBosses:
 		var skipArray = []
 		var tempReq = ""
@@ -145,6 +146,7 @@ func updateSettingRequirements():
 	if settingDoubleGMS:
 		Logic.actions["Grand Mother Silk SaS"]["Conditions"].erase("LOCKED")
 		Logic.actions["Start Act 3"]["Conditions"].append("Grand Mother Silk SaS")
+		Logic.actions["Grand Mother Silk"]["Conditions"].erase("Silk and Soul Wish")
 	if settingNoBlackThreads:
 		for action in Logic.actions:
 			if Logic.actions[action]["Black-Threaded"]:

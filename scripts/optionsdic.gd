@@ -4643,5 +4643,5 @@ class_name opt_dict
 "Index": 220,
 "Skippable":false,
 "Black-Threaded":false,
-"Conditions": ["Lace 2"]
+"Conditions": ["Lace 2","Silk and Soul Wish"]
 }}
