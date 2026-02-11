@@ -103,6 +103,8 @@ func getAvailableActions(): # ~379
 	for item in actionBufferArray:
 		if Logic.actions[item]["Action Ready"] == false:
 			actionReadyArray.erase(item)
+		if Logic.actions[item]["Action Taken"]:
+			actionReadyArray.erase(item)
 
 # Create initial remover array
 func updateRemovers():
@@ -122,10 +124,8 @@ func updateSettingRequirements():
 			Logic.actions[action]["Removers"].append("Last Judge")
 			Logic.actions[action]["Removers"].append("Phantom")
 	if endAtActTwo:
-		for action in Logic.actions:
-			if Logic.actions[action]["Action Name"].begins_with("Start Act 3"):
-				Logic.actions[action]["Conditions"].append("LOCKED")
-		Logic.actions["Grand Mother Silk"]["Conditions"].erase("Silk and Soul Wish")
+		Logic.actions["Grand Mother Silk SaS"]["Conditions"].append("LOCKED")
+		Logic.actions["Grand Mother Silk"]["Conditions"].erase("LOCKED")
 	if settingAllBosses:
 		var skipArray = []
 		var tempReq = ""
@@ -144,13 +144,12 @@ func updateSettingRequirements():
 	if settingHardSkips:
 		Logic.reqs["Skip Skills"]["req met"] = true
 	if settingDoubleGMS:
-		Logic.actions["Grand Mother Silk SaS"]["Conditions"].erase("LOCKED")
-		Logic.actions["Start Act 3"]["Conditions"].append("Grand Mother Silk SaS")
-		Logic.actions["Grand Mother Silk"]["Conditions"].erase("Silk and Soul Wish")
+		Logic.actions["Grand Mother Silk"]["Conditions"].erase("LOCKED")
+		Logic.actions["Grand Mother Silk SaS"]["Conditions"].append("Grand Mother Silk")
 	if settingNoBlackThreads:
 		for action in Logic.actions:
 			if Logic.actions[action]["Black-Threaded"]:
-				Logic.actions["Start Act 3"]["Conditions"].append(Logic.actions[action]["StringUI"])
+				Logic.actions["Grand Mother Silk SaS"]["Conditions"].append(Logic.actions[action]["StringUI"])
 
 
 ##### DEBUG FUNCTIONS

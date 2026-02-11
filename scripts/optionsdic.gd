@@ -1,5 +1,3 @@
-
-
 extends Resource
 class_name opt_dict
 
@@ -868,7 +866,7 @@ class_name opt_dict
 
 "Fourth Chorus": {
 
-"Removers": ["Start Act 3"],
+"Removers": ["Grand Mother Silk SaS"],
 "Action Taken": false,
 "Action Ready": false,
 "Area Unlocked": false,
@@ -1141,7 +1139,7 @@ class_name opt_dict
 
 "Shakra ScB": {
 
-"Removers": ["Start Act 3"],
+"Removers": ["Grand Mother Silk SaS"],
 "Action Taken": false,
 "Action Ready": false,
 "Area Unlocked": false,
@@ -1195,7 +1193,7 @@ class_name opt_dict
 "Action Name": "Go to BELLHART Bss",
 "Action Type": "Level",
 "Location": "GREYMOOR",
-"StringUI": "Go to Bellhart",
+"StringUI": "Enter Bellhart",
 "Index": 56,
 "Skippable":false,
 "Black-Threaded":false,
@@ -1216,7 +1214,7 @@ class_name opt_dict
 "Action Name": "Go to BELLHART Skp",
 "Action Type": "Level",
 "Location": "GREYMOOR",
-"StringUI": "Go to Bellhart",
+"StringUI": "Enter Bellhart",
 "Index": 57,
 "Skippable":false,
 "Black-Threaded":false,
@@ -4572,7 +4570,7 @@ class_name opt_dict
 "Cumulative": false,
 "Is Exclusive": true,
 "Not Penalized": false,
-"Auto Execute": false,
+"Auto Execute": true,
 "Action Name": "Start Act 3",
 "Action Type": "Event",
 "Location": "THE CRADLE",
@@ -4580,7 +4578,7 @@ class_name opt_dict
 "Index": 217,
 "Skippable":false,
 "Black-Threaded":false,
-"Conditions": ["Grand Mother Silk","Silk and Soul Wish"]
+"Conditions": ["Grand Mother Silk SaS"]
 },
 
 "Lace 2": {
@@ -4618,11 +4616,11 @@ class_name opt_dict
 "Action Name": "Grand Mother Silk SaS",
 "Action Type": "Boss",
 "Location": "THE CRADLE",
-"StringUI": "Grand Mother Silk (Silk & Soul)",
+"StringUI": "Grand Mother Silk (S&S)",
 "Index": 219,
 "Skippable":false,
 "Black-Threaded":false,
-"Conditions": ["Grand Mother Silk","Silk and Soul Wish","LOCKED"]
+"Conditions": ["Lace 2","Silk and Soul Wish"]
 },
 
 "Grand Mother Silk": {
@@ -4639,9 +4637,9 @@ class_name opt_dict
 "Action Name": "Grand Mother Silk",
 "Action Type": "Boss",
 "Location": "THE CRADLE",
-"StringUI": "Grand Mother Silk",
+"StringUI": "Grand Mother Silk (no S&S)",
 "Index": 220,
 "Skippable":false,
 "Black-Threaded":false,
-"Conditions": ["Lace 2","Silk and Soul Wish"]
+"Conditions": ["Lace 2","LOCKED"]
 }}
